@@ -1,8 +1,8 @@
-# PANEMU.id — GitHub Copilot Instructions
+# PANEMU — GitHub Copilot Instructions
 
 ## 1. Project Context
 
-You are working on PANEMU.id, a responsive agricultural marketplace web application.
+You are working on PANEMU, a responsive agricultural marketplace web application.
 
 The primary product requirements are documented in:
 
