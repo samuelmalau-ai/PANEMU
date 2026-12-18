@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="PANEMU membantu petani menjual hasil panen langsung ke pembeli dengan harga yang lebih adil."
+    />
+    <title>PANEMU — Pasar hasil panen lebih mudah</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="#" aria-label="PANEMU beranda">
+          <span class="brand-mark">P</span>
+          <span>PANEMU</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu <span>☰</span></button>
+        <nav id="main-nav" class="main-nav" aria-label="Navigasi utama">
+          <a class="active" href="#pasar">Pasar</a>
+          <a href="#harga">Harga</a>
+          <a href="#cara-kerja">Cara kerja</a>
+          <a href="#tentang">Tentang kami</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-button" type="button" aria-label="Notifikasi">♧<span class="notification-dot"></span></button>
+          <button class="profile-button" type="button" aria-label="Buka profil">SW</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">PASAR HASIL PANEN INDONESIA</p>
+            <h1>Panen melimpah,<br /><em>pasar lebih luas.</em></h1>
+            <p class="hero-text">Temukan pembeli terbaik, pantau harga pasar, dan jual hasil panenmu dengan mudah di satu tempat.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#pasar">Mulai jual hasil panen <span>→</span></a>
+              <a class="text-link" href="#cara-kerja">Pelajari cara kerja <span>↗</span></a>
+            </div>
+            <div class="hero-proof">
+              <div class="avatar-stack" aria-hidden="true"><span>AR</span><span>DN</span><span>MS</span><span>+</span></div>
+              <p><strong>12.000+</strong> petani telah bergabung<br /><span>di seluruh Indonesia</span></p>
+            </div>
+          </div>
+          <div class="hero-art" aria-label="Ilustrasi petani memanen sayuran">
+            <div class="sun"></div>
+            <div class="field field-back"></div>
+            <div class="field field-front"></div>
+            <div class="plant plant-one">♧</div>
+            <div class="plant plant-two">♧</div>
+            <div class="farmer">👩🏽‍🌾</div>
+            <div class="harvest">🥬</div>
+            <div class="quote-card"><span>“</span><p>Harga terbaik<br />untuk petani.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pasar" class="market-section">
+        <div class="container">
+          <div class="section-heading">
+            <div><p class="eyebrow">PASAR HARI INI</p><h2>Hasil panen pilihan</h2></div>
+            <a class="text-link" href="#produk">Lihat semua produk <span>→</span></a>
+          </div>
+          <div class="market-toolbar">
+            <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="Cari hasil panen..." aria-label="Cari hasil panen" /></label>
+            <div id="category-filters" class="category-filters" aria-label="Filter kategori">
+              <button class="filter active" data-category="Semua">Semua</button>
+              <button class="filter" data-category="Sayuran">Sayuran</button>
+              <button class="filter" data-category="Buah">Buah</button>
+              <button class="filter" data-category="Biji-bijian">Biji-bijian</button>
+            </div>
+          </div>
+          <div id="product-grid" class="product-grid">
+            <article class="product-card" data-category="Sayuran" data-name="Cabai rawit merah">
+              <button class="wishlist" type="button" aria-label="Simpan Cabai Rawit Merah">♡</button><div class="product-image chili">🌶️</div>
+              <div class="product-info"><span class="tag">Sayuran</span><h3>Cabai Rawit Merah</h3><p class="location">📍 Garut, Jawa Barat</p><div class="product-bottom"><strong>Rp 42.000 <small>/ kg</small></strong><span class="trend up">↗ 8,4%</span></div></div>
+            </article>
+            <article class="product-card" data-category="Sayuran" data-name="Tomat organik">
+              <button class="wishlist" type="button" aria-label="Simpan Tomat Organik">♡</button><div class="product-image tomato">🍅</div>
+              <div class="product-info"><span class="tag">Sayuran</span><h3>Tomat Organik</h3><p class="location">📍 Batu, Jawa Timur</p><div class="product-bottom"><strong>Rp 18.500 <small>/ kg</small></strong><span class="trend up">↗ 4,2%</span></div></div>
+            </article>
+            <article class="product-card" data-category="Buah" data-name="Alpukat mentega">
+              <button class="wishlist" type="button" aria-label="Simpan Alpukat Mentega">♡</button><div class="product-image avocado">🥑</div>
+              <div class="product-info"><span class="tag">Buah</span><h3>Alpukat Mentega</h3><p class="location">📍 Temanggung, Jateng</p><div class="product-bottom"><strong>Rp 28.000 <small>/ kg</small></strong><span class="trend down">↘ 2,1%</span></div></div>
+            </article>
+            <article class="product-card" data-category="Biji-bijian" data-name="Beras pandan wangi">
+              <button class="wishlist" type="button" aria-label="Simpan Beras Pandan Wangi">♡</button><div class="product-image rice">🌾</div>
+              <div class="product-info"><span class="tag">Biji-bijian</span><h3>Beras Pandan Wangi</h3><p class="location">📍 Cianjur, Jawa Barat</p><div class="product-bottom"><strong>Rp 16.000 <small>/ kg</small></strong><span class="trend up">↗ 1,8%</span></div></div>
+            </article>
+          </div>
+          <p id="empty-state" class="empty-state" hidden>Hasil panen tidak ditemukan. Coba kata kunci lain.</p>
+        </div>
+      </section>
+
+      <section id="harga" class="insight-section">
+        <div class="container insight-grid">
+          <div><p class="eyebrow">PANTAU PASAR</p><h2>Harga transparan,<br /><em>keputusan lebih mantap.</em></h2><p class="insight-copy">Dapatkan informasi harga terkini dari berbagai daerah untuk membantu menentukan waktu dan harga jual terbaik.</p><a class="button button-dark" href="#harga">Lihat tren harga <span>→</span></a></div>
+          <div class="chart-card"><div class="chart-header"><div><span class="muted">Harga cabai rawit</span><strong>Rp 42.000 <small>/ kg</small></strong></div><span class="trend up">↗ 8,4%</span></div><div class="chart"><div class="chart-grid"></div><svg viewBox="0 0 500 170" role="img" aria-label="Grafik kenaikan harga cabai"><path class="chart-area" d="M0 148 C45 145 65 120 102 130 S158 88 194 104 S252 105 283 78 S328 93 358 59 S410 70 447 26 S475 38 500 8 L500 170 L0 170Z"></path><path class="chart-line" d="M0 148 C45 145 65 120 102 130 S158 88 194 104 S252 105 283 78 S328 93 358 59 S410 70 447 26 S475 38 500 8"></path></svg><div class="chart-labels"><span>1 Mar</span><span>8 Mar</span><span>15 Mar</span><span>22 Mar</span><span>Hari ini</span></div></div></div>
+        </div>
+      </section>
+
+      <section id="cara-kerja" class="steps-section"><div class="container"><div class="section-heading centered"><div><p class="eyebrow">SEDERHANA DAN TERPERCAYA</p><h2>Mulai dari panenmu</h2></div></div><div class="steps"><div class="step"><span>01</span><h3>Pasang hasil panen</h3><p>Tambahkan detail dan foto hasil panenmu dalam hitungan menit.</p></div><div class="step"><span>02</span><h3>Temukan pembeli</h3><p>Terhubung dengan pembeli, kolektor, dan reseller terpercaya.</p></div><div class="step"><span>03</span><h3>Panen keuntungan</h3><p>Atur pengiriman dan terima pembayaran dengan aman.</p></div></div></div></section>
+    </main>
+    <footer id="tentang"><div class="container footer-wrap"><a class="brand" href="#"><span class="brand-mark">P</span><span>PANEMU</span></a><p>Pasar yang adil untuk petani Indonesia.</p><span>© 2024 PANEMU</span></div></footer>
+    <script src="script.js"></script>
+  </body>
+</html>
