@@ -22,3 +22,12 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# PANEMU - Local credentials and test secrets
+.env.*
+!.env.example
+client_secret_*.json
+gemini-test.json
+
+# Local modernization workspace
+.github/modernize/

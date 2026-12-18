@@ -21,6 +21,32 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## WhatsApp OTP setup
+
+The OTP page offers WhatsApp when a phone number is available and the Meta
+WhatsApp Cloud API settings are complete. Add these values to the local `.env`
+file; do not commit access tokens:
+
+- `WHATSAPP_ACCESS_TOKEN`
+- `WHATSAPP_PHONE_NUMBER_ID`
+- `WHATSAPP_GRAPH_API_VERSION`
+- `WHATSAPP_OTP_TEMPLATE`
+- `WHATSAPP_OTP_TEMPLATE_LANGUAGE`
+
+The template must be an approved WhatsApp Authentication template with a
+copy-code OTP button and a five-minute expiration. Until the API credentials
+and template are configured, email OTP remains available and WhatsApp is
+disabled in the UI.
+
+## Checkout expiration scheduler
+
+The checkout workflow expires unconfirmed shipping requests and unpaid stock reservations through Laravel's scheduler. Run the scheduler every minute, using the PHP version required by `composer.json`:
+
+- For local development, run `php artisan schedule:work` in a terminal.
+- On Windows, configure Task Scheduler to run the compatible `php.exe` with `artisan schedule:run`, set the working directory to the project root, and repeat the task every minute.
+
+If the scheduler is not running, expired checkouts and stock reservations may remain active past their intended deadline.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.

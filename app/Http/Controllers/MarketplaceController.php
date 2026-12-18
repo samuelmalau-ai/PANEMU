@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\FarmerProfile;
 use App\Models\Product;
+use App\Models\ResellerProfile;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -43,7 +45,8 @@ class MarketplaceController extends Controller
             ->get();
 
         $activeProductsQuery = Product::query()
-            ->with(['category', 'farmerProfile', 'images'])
+            ->with(['category', 'farmerProfile', 'resellerProfile', 'images'])
+            ->where('moderation_status', 'approved')
             ->where('status', 'published')
             ->whereNotNull('published_at')
             ->where('expires_at', '>', now())
@@ -60,6 +63,11 @@ class MarketplaceController extends Controller
                     ->orWhere('description', 'like', $term)
                     ->orWhereHas('farmerProfile', function (Builder $farmerQuery) use ($term) {
                         $farmerQuery->where('farm_name', 'like', $term)
+                            ->orWhere('city', 'like', $term)
+                            ->orWhere('province', 'like', $term);
+                    })
+                    ->orWhereHas('resellerProfile', function (Builder $resellerQuery) use ($term) {
+                        $resellerQuery->where('store_name', 'like', $term)
                             ->orWhere('city', 'like', $term)
                             ->orWhere('province', 'like', $term);
                     });
@@ -82,10 +90,15 @@ class MarketplaceController extends Controller
         }
 
         if ($province !== null) {
-            $productsQuery->whereHas(
-                'farmerProfile',
-                fn (Builder $query) => $query->where('province', $province)
-            );
+            $productsQuery->where(function (Builder $query) use ($province) {
+                $query->whereHas(
+                    'farmerProfile',
+                    fn (Builder $farmerQuery) => $farmerQuery->where('province', $province)
+                )->orWhereHas(
+                    'resellerProfile',
+                    fn (Builder $resellerQuery) => $resellerQuery->where('province', $province)
+                );
+            });
         }
 
         $latestProducts = (clone $productsQuery)
@@ -109,17 +122,33 @@ class MarketplaceController extends Controller
             ->paginate(12)
             ->withQueryString();
 
+        $publishedListings = function (Builder $query) {
+            $query->where('moderation_status', 'approved')
+                ->where('status', 'published')
+                ->whereNotNull('published_at')
+                ->where('expires_at', '>', now())
+                ->whereColumn('stock_quantity', '>=', 'minimum_purchase_quantity')
+                ->whereHas('category', fn (Builder $categoryQuery) => $categoryQuery->where('is_active', true));
+        };
         $provinces = FarmerProfile::query()
-            ->whereHas('products', function (Builder $query) {
-                $query->where('status', 'published')
-                    ->whereNotNull('published_at')
-                    ->where('expires_at', '>', now())
-                    ->whereColumn('stock_quantity', '>=', 'minimum_purchase_quantity')
-                    ->whereHas('category', fn (Builder $categoryQuery) => $categoryQuery->where('is_active', true));
-            })
+            ->whereHas('products', $publishedListings)
             ->distinct()
             ->orderBy('province')
-            ->pluck('province');
+            ->pluck('province')
+            ->merge(
+                ResellerProfile::query()
+                    ->whereHas('products', $publishedListings)
+                    ->distinct()
+                    ->orderBy('province')
+                    ->pluck('province')
+            )
+            ->unique()
+            ->sort()
+            ->values();
+
+        $user = $request->user();
+        $canAddToCart = $user instanceof User && $user->hasBuyerAccess();
+        $canSell = $user instanceof User && $user->approvedSellerTypes() !== [];
 
         return view('marketplace.home', [
             'categories' => $categories,
@@ -134,6 +163,9 @@ class MarketplaceController extends Controller
             'priceMax' => $priceMax,
             'selectedProvince' => $province,
             'sort' => $sort,
+            'canAddToCart' => $canAddToCart,
+            'canSell' => $canSell,
+            'geminiConfigured' => filled(config('services.gemini.api_key')),
         ]);
     }
 }

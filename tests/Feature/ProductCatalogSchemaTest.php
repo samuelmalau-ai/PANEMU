@@ -52,7 +52,8 @@ class ProductCatalogSchemaTest extends TestCase
             'price_idr' => 12000,
             'stock_quantity' => 25,
             'minimum_purchase_quantity' => 2,
-            'status' => 'pending_review',
+            'status' => 'draft',
+            'moderation_status' => 'pending_review',
         ]);
 
         $image = $product->images()->create([

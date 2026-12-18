@@ -3,6 +3,7 @@
 namespace App\Actions\Fortify;
 
 use App\Models\User;
+use App\Services\OtpVerificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
@@ -10,6 +11,8 @@ use Laravel\Fortify\Fortify;
 
 class VerifyLoginCredentials
 {
+    public function __construct(private readonly OtpVerificationService $otp) {}
+
     public function handle(Request $request, $next)
     {
         $request->validate([
@@ -27,11 +30,23 @@ class VerifyLoginCredentials
         }
 
         if (! $user->account_verified_at) {
-            throw ValidationException::withMessages([
-                Fortify::username() => [
-                    'Akun belum diverifikasi. Silakan selesaikan verifikasi OTP terlebih dahulu.',
-                ],
+            $request->session()->forget('panemu.pending_login_user_id');
+            $request->session()->put([
+                'panemu.pending_otp_user_id' => $user->id,
+                'panemu.pending_otp_purpose' => 'registration',
+                'panemu.pending_otp_channel' => 'email',
             ]);
+
+            try {
+                $this->otp->send($user, 'registration', 'email');
+            } catch (ValidationException $exception) {
+                return redirect()->route('otp.challenge')->withErrors($exception->errors());
+            }
+
+            return redirect()->route('otp.challenge')->with(
+                'status',
+                'Akun belum diverifikasi. Kode verifikasi pendaftaran telah dikirim ke email Anda.',
+            );
         }
 
         // Simpan ID pengguna untuk tahapan OTP berikutnya.

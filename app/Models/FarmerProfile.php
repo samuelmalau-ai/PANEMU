@@ -11,6 +11,9 @@ class FarmerProfile extends Model
     protected $fillable = [
         'user_id',
         'farm_name',
+        'description',
+        'contact_email',
+        'profile_image_path',
         'phone',
         'province',
         'city',
@@ -19,7 +22,24 @@ class FarmerProfile extends Model
         'address',
         'latitude',
         'longitude',
+        'operating_days',
+        'opening_time',
+        'closing_time',
+        'store_status',
+        'holiday_note',
+        'review_status',
+        'reviewed_at',
+        'reviewed_by',
+        'review_note',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'operating_days' => 'array',
+            'reviewed_at' => 'datetime',
+        ];
+    }
 
     public function user(): BelongsTo
     {
@@ -29,5 +49,10 @@ class FarmerProfile extends Model
     public function products(): HasMany
     {
         return $this->hasMany(Product::class);
+    }
+
+    public function reviewer(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'reviewed_by');
     }
 }

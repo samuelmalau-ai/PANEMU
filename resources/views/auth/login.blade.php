@@ -1,154 +1,213 @@
-<!DOCTYPE html>
-<html lang="id">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="Masuk ke PANEMU untuk menghubungkan hasil panen dengan pasar yang lebih baik.">
+@extends('layouts.auth')
 
-        <title>Masuk — PANEMU</title>
+@section('title', 'Masuk — PANEMU')
+@section('meta_description', 'Masuk ke PANEMU untuk menghubungkan hasil panen dengan pasar yang lebih baik.')
 
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet">
-
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    </head>
-    <body class="min-h-screen bg-stone-50 text-slate-900 antialiased">
-        <main class="grid min-h-screen lg:grid-cols-[1.08fr_0.92fr]">
-            <section class="relative hidden overflow-hidden bg-emerald-950 lg:block" aria-label="PANEMU marketplace">
-                <img
-                    src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=1400&q=85"
-                    alt="Hasil pertanian segar di pasar"
-                    class="absolute inset-0 h-full w-full object-cover opacity-55"
-                >
-                <div class="absolute inset-0 bg-gradient-to-t from-emerald-950 via-emerald-950/45 to-emerald-950/10"></div>
-
-                <div class="relative flex h-full flex-col justify-between p-12 xl:p-16">
-                    <a href="{{ route('home') }}" class="flex w-fit items-center gap-3 text-white">
-                        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-lg font-bold text-emerald-800" aria-hidden="true">P</span>
-                        <span>
-                            <span class="block text-xl font-bold leading-none tracking-tight">PANEMU</span>
-                            <span class="mt-1 block text-xs text-emerald-100/80">Connecting Farmers to Better Markets.</span>
-                        </span>
-                    </a>
-
-                    <div class="max-w-xl">
-                        <p class="mb-5 text-sm font-bold uppercase tracking-[0.18em] text-emerald-300">Marketplace hasil pertanian</p>
-                        <h1 class="text-4xl font-semibold leading-tight tracking-tight text-white xl:text-5xl">
-                            Panen lebih baik.<br>
-                            <span class="text-emerald-300">Pasar lebih luas.</span>
-                        </h1>
-                        <p class="mt-5 max-w-lg text-base leading-7 text-emerald-50/80">
-                            Temukan pemasok, hasil panen, dan peluang pasar dalam satu marketplace yang dibuat untuk petani dan pembeli.
-                        </p>
-                    </div>
+@section('content')
+    <div class="grid w-full max-w-4xl overflow-hidden rounded-2xl border border-panemu-line bg-white shadow-sm lg:grid-cols-12">
+        <section class="flex flex-col justify-center p-6 sm:p-10 lg:col-span-7" aria-labelledby="login-heading">
+            <div class="mb-6">
+                <div class="mb-3 inline-flex items-center gap-1.5 rounded-full bg-panemu-green-soft px-3 py-1 text-xs font-semibold text-panemu-green-ink">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+                    <span>Masuk ke Marketplace PANEMU</span>
                 </div>
-            </section>
+                <h1 id="login-heading" class="font-display text-2xl leading-tight text-panemu-ink sm:text-3xl">
+                    Selamat Datang Kembali
+                </h1>
+                <p class="mt-2 text-sm leading-6 text-panemu-muted">
+                    Masuk ke akun PANEMU untuk mengelola aktivitas dan menemukan peluang pasar hasil pertanian.
+                </p>
+            </div>
 
-            <section class="flex min-h-screen items-center justify-center px-5 py-10 sm:px-8 lg:px-12 xl:px-16">
-                <div class="w-full max-w-md">
-                    <a href="{{ route('home') }}" class="mb-10 flex w-fit items-center gap-3 lg:hidden">
-                        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-700 text-base font-bold text-white" aria-hidden="true">P</span>
-                        <span>
-                            <span class="block text-xl font-bold leading-none tracking-tight text-slate-950">PANEMU</span>
-                            <span class="mt-1 block text-xs text-slate-500">Connecting Farmers to Better Markets.</span>
-                        </span>
-                    </a>
+            @if ($errors->any())
+                <x-ui.alert
+                    type="error"
+                    title="Masuk belum berhasil."
+                    :messages="$errors->all()"
+                    class="mb-5"
+                />
+            @endif
 
-                    <div>
-                        <p class="text-sm font-bold uppercase tracking-[0.16em] text-emerald-700">Marketplace PANEMU</p>
-                        <h2 class="mt-3 text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Selamat datang kembali</h2>
-                        <p class="mt-3 text-sm leading-6 text-slate-600">Masuk untuk mengelola aktivitas dan menemukan peluang pasar terbaik.</p>
+            @if (session('status'))
+                <x-ui.alert type="success" class="mb-5">
+                    Password berhasil diperbarui. Silakan masuk dengan password baru.
+                </x-ui.alert>
+            @endif
+
+            <form method="POST" action="{{ route('login.store') }}" class="space-y-4">
+                @csrf
+
+                <div>
+                    <label for="email" class="mb-1.5 block text-xs font-semibold text-panemu-ink sm:text-sm">Email</label>
+                    <div class="relative flex items-center">
+                        <span class="material-symbols-outlined pointer-events-none absolute left-3.5 text-[20px] text-panemu-muted" aria-hidden="true">mail</span>
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            value="{{ old('email') }}"
+                            autocomplete="email"
+                            required
+                            autofocus
+                            placeholder="nama@email.com"
+                            class="w-full rounded-xl border bg-white py-2.5 pl-11 pr-4 text-sm text-panemu-ink shadow-sm transition placeholder:text-slate-400 focus:outline-none focus:ring-2 {{ $errors->has('email') ? 'border-red-400 focus:border-red-500 focus:ring-red-100' : 'border-panemu-outline focus:border-panemu-green focus:ring-panemu-green/20' }}"
+                        >
                     </div>
+                    @error('email')
+                        <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
 
-                    @if ($errors->any())
-                        <div class="mt-6 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
-                            <p class="font-semibold">Masuk belum berhasil.</p>
-                            <ul class="mt-1 list-disc space-y-1 pl-5">
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-
-                    <form method="POST" action="{{ route('login') }}" class="mt-8 space-y-5">
-                        @csrf
-
-                        <div>
-                            <label for="email" class="mb-2 block text-sm font-semibold text-slate-800">Email</label>
-                            <input
-                                id="email"
-                                name="email"
-                                type="email"
-                                value="{{ old('email') }}"
-                                autocomplete="email"
-                                required
-                                autofocus
-                                class="block w-full rounded-xl border px-4 py-3.5 text-sm text-slate-950 outline-none transition placeholder:text-slate-400 focus:ring-3 {{ $errors->has('email') ? 'border-red-400 focus:border-red-500 focus:ring-red-100' : 'border-slate-300 focus:border-emerald-600 focus:ring-emerald-100' }}"
-                                placeholder="nama@email.com"
-                            >
-                            @error('email')
-                                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                            @enderror
-                        </div>
-
-                        <div>
-                            <label for="password" class="mb-2 block text-sm font-semibold text-slate-800">Password</label>
-                            <div class="relative">
-                                <input
-                                    id="password"
-                                    name="password"
-                                    type="password"
-                                    autocomplete="current-password"
-                                    required
-                                    class="block w-full rounded-xl border px-4 py-3.5 pr-12 text-sm text-slate-950 outline-none transition placeholder:text-slate-400 focus:ring-3 {{ $errors->has('password') ? 'border-red-400 focus:border-red-500 focus:ring-red-100' : 'border-slate-300 focus:border-emerald-600 focus:ring-emerald-100' }}"
-                                    placeholder="Masukkan password"
-                                >
-                                <button
-                                    id="toggle-password"
-                                    type="button"
-                                    class="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-slate-500 transition hover:text-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-600"
-                                    aria-label="Tampilkan password"
-                                    aria-controls="password"
-                                    aria-pressed="false"
-                                >
-                                    <svg id="eye-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                        <path d="M2.062 12.348a1 1 0 0 1 0-.696C3.5 8.15 7.1 5 12 5c4.9 0 8.5 3.15 9.938 6.652a1 1 0 0 1 0 .696C20.5 15.85 16.9 19 12 19c-4.9 0-8.5-3.15-9.938-6.652Z"/>
-                                        <circle cx="12" cy="12" r="3"/>
-                                    </svg>
-                                </button>
-                            </div>
-                            @error('password')
-                                <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
-                            @enderror
-                        </div>
-
-                        <button type="submit" class="flex w-full items-center justify-center rounded-xl bg-emerald-700 px-5 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-900/10 transition hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2">
-                            Masuk
-                        </button>
-                    </form>
-
-                    <p class="mt-7 text-center text-sm text-slate-600">
-                        Belum memiliki akun?
-                        <a href="{{ route('register') }}" class="font-semibold text-emerald-700 transition hover:text-emerald-900 hover:underline">
-                            Daftar sekarang
+                <div>
+                    <div class="mb-1.5 flex items-center justify-between gap-3">
+                        <label for="password" class="block text-xs font-semibold text-panemu-ink sm:text-sm">Password</label>
+                        <a href="{{ route('password.request') }}" class="text-xs font-semibold text-panemu-green transition hover:underline sm:text-sm">
+                            Lupa password?
                         </a>
-                    </p>
+                    </div>
+                    <div class="relative flex items-center">
+                        <span class="material-symbols-outlined pointer-events-none absolute left-3.5 text-[20px] text-panemu-muted" aria-hidden="true">lock</span>
+                        <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            autocomplete="current-password"
+                            required
+                            placeholder="Masukkan password"
+                            class="w-full rounded-xl border bg-white py-2.5 pl-11 pr-11 text-sm text-panemu-ink shadow-sm transition placeholder:text-slate-400 focus:outline-none focus:ring-2 {{ $errors->has('password') ? 'border-red-400 focus:border-red-500 focus:ring-red-100' : 'border-panemu-outline focus:border-panemu-green focus:ring-panemu-green/20' }}"
+                        >
+                        <button
+                            id="toggle-password"
+                            type="button"
+                            class="absolute right-2.5 flex h-8 w-8 items-center justify-center rounded-lg text-panemu-muted transition hover:text-panemu-green focus:outline-none focus-visible:ring-2 focus-visible:ring-panemu-green"
+                            aria-label="Tampilkan password"
+                            aria-controls="password"
+                            aria-pressed="false"
+                        >
+                            <span id="toggle-password-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                        </button>
+                    </div>
+                    @error('password')
+                        <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
+                    @enderror
                 </div>
-            </section>
-        </main>
 
-        <script>
-            const passwordInput = document.getElementById('password');
-            const togglePassword = document.getElementById('toggle-password');
+                <div class="flex items-center justify-between pt-0.5">
+                    <label class="flex cursor-pointer select-none items-center gap-2 text-xs text-panemu-muted sm:text-sm">
+                        <input
+                            type="checkbox"
+                            name="remember"
+                            value="1"
+                            @checked(old('remember'))
+                            class="h-4 w-4 rounded border-panemu-outline text-panemu-green focus:ring-panemu-green"
+                        >
+                        <span>Ingat saya</span>
+                    </label>
+                </div>
 
+                <button type="submit" class="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-panemu-green px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-panemu-green-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-panemu-green focus-visible:ring-offset-2">
+                    <span>Masuk</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+            </form>
+
+            <div class="my-5 flex items-center gap-3 text-xs text-panemu-muted">
+                <span class="h-px flex-1 bg-panemu-line"></span>
+                <span>atau</span>
+                <span class="h-px flex-1 bg-panemu-line"></span>
+            </div>
+            <a href="{{ route('auth.google.redirect') }}" class="flex w-full items-center justify-center gap-2 rounded-xl border border-panemu-outline bg-white px-5 py-3 text-sm font-semibold text-panemu-ink transition hover:border-panemu-green hover:bg-panemu-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-panemu-green">
+                <svg class="h-5 w-5" viewBox="0 0 48 48" aria-hidden="true">
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/>
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.73 7.18l7.66 5.94c4.47-4.12 7.11-10.2 7.11-17.59Z"/>
+                    <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.75-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19Z"/>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.86l-7.66-5.94c-2.13 1.43-4.85 2.28-8.24 2.28-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/>
+                </svg>
+                Masuk dengan Google
+            </a>
+
+            <div class="mt-6 border-t border-panemu-line pt-4 text-center">
+                <p class="text-sm text-panemu-muted">
+                    Belum memiliki akun?
+                    <a href="{{ route('register') }}" class="font-semibold text-panemu-green transition hover:underline">
+                        Daftar sekarang
+                    </a>
+                </p>
+            </div>
+        </section>
+
+        <aside class="relative hidden flex-col justify-between overflow-hidden bg-slate-950 p-8 text-white lg:col-span-5 lg:flex" aria-label="Informasi PANEMU">
+            <svg viewBox="0 0 600 720" class="pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                    <linearGradient id="auth-login-bg" x1="0" x2="1" y1="0" y2="1">
+                        <stop offset="0" stop-color="#0f172a"/>
+                        <stop offset="1" stop-color="#005A2B"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="720" fill="url(#auth-login-bg)"/>
+                <circle cx="520" cy="110" r="190" fill="#00773B" opacity=".28"/>
+                <circle cx="90" cy="650" r="220" fill="#047857" opacity=".18"/>
+            </svg>
+
+            <div class="relative z-10">
+                <p class="flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">eco</span>
+                    Connecting Farmers to Better Markets.
+                </p>
+                <h2 class="mt-2 font-display text-xl leading-tight text-white">
+                    Ekosistem Tani yang Transparan untuk Semua
+                </h2>
+                <p class="mt-2 text-sm leading-6 text-slate-300">
+                    Temukan pemasok, produk pertanian, dan informasi stok langsung dari petani, pembeli, serta reseller.
+                </p>
+            </div>
+
+            <div class="relative z-10 my-auto space-y-3 py-6">
+                <div class="flex items-start gap-3 rounded-xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300" aria-hidden="true">
+                        <span class="material-symbols-outlined text-[19px]">storefront</span>
+                    </span>
+                    <div>
+                        <h3 class="text-sm font-semibold text-white">Akses Pasar Langsung</h3>
+                        <p class="mt-0.5 text-xs leading-5 text-slate-300">Menghubungkan petani langsung dengan pembeli dan reseller.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3 rounded-xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300" aria-hidden="true">
+                        <span class="material-symbols-outlined text-[19px]">inventory_2</span>
+                    </span>
+                    <div>
+                        <h3 class="text-sm font-semibold text-white">Harga &amp; Satuan Jelas</h3>
+                        <p class="mt-0.5 text-xs leading-5 text-slate-300">Menampilkan harga per unit, stok tersedia, dan minimum pembelian.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative z-10 flex items-center justify-between border-t border-white/15 pt-4 text-xs text-slate-300">
+                <span>Autentikasi Sesi Laravel</span>
+                <span class="flex items-center gap-1 font-semibold text-white">
+                    <span class="material-symbols-outlined text-[16px] text-emerald-300" aria-hidden="true">lock</span>
+                    Terlindungi
+                </span>
+            </div>
+        </aside>
+    </div>
+@endsection
+
+@push('scripts')
+    <script>
+        const passwordInput = document.getElementById('password');
+        const togglePassword = document.getElementById('toggle-password');
+        const toggleIcon = document.getElementById('toggle-password-icon');
+
+        if (passwordInput && togglePassword && toggleIcon) {
             togglePassword.addEventListener('click', () => {
                 const isHidden = passwordInput.type === 'password';
-
                 passwordInput.type = isHidden ? 'text' : 'password';
+                toggleIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
                 togglePassword.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
                 togglePassword.setAttribute('aria-label', isHidden ? 'Sembunyikan password' : 'Tampilkan password');
             });
-        </script>
-    </body>
-</html>
+        }
+    </script>
+@endpush

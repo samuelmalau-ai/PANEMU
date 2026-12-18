@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 448" role="img" aria-labelledby="title">
+    <title id="title">GoPay</title>
+    <rect width="448" height="448" rx="8" fill="#04afc6"/>
+    <path fill="#fff" d="M140 112c54-12 118-10 165-2 14 2 22 12 25 27l5 22c26 4 43 23 48 52 7 39 5 88-2 119-6 28-23 45-51 49-64 9-145 8-204-1-26-4-43-21-49-48-9-42-9-111 1-157 7-34 25-53 62-61Z"/>
+    <path fill="#04afc6" d="M160 149h139c8 0 14 6 14 14s-6 14-14 14H160c-8 0-14-6-14-14s6-14 14-14Z"/>
+    <path fill="#04afc6" d="M298 224a14 14 0 0 1 14 14v14a14 14 0 0 1-28 0v-14a14 14 0 0 1 14-14Z"/>
+</svg>

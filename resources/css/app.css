@@ -9,10 +9,18 @@
     --color-panemu-green: #00773B;
     --color-panemu-green-dark: #005A2B;
     --color-panemu-green-soft: #E6F4EA;
+    --color-panemu-green-ink: #003D1E;
     --color-panemu-ink: #0F172A;
+    --color-panemu-secondary: #1E293B;
+    --color-panemu-subtle: #334155;
     --color-panemu-muted: #475569;
+    --color-panemu-outline: #CBD5E1;
     --color-panemu-line: #E2E8F0;
     --color-panemu-surface: #F8FAFC;
+    --color-panemu-surface-alt: #F1F5F9;
+    --color-panemu-accent: #B45309;
+    --color-panemu-accent-soft: #FEF3C7;
+    --color-panemu-wholesale: #047857;
     --font-display: 'Alata', ui-sans-serif, sans-serif;
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';

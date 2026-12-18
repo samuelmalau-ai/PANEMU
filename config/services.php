@@ -35,4 +35,48 @@ return [
         ],
     ],
 
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI', env('APP_URL').'/auth/google/callback'),
+    ],
+
+    'gemini' => [
+        'api_key' => env('GEMINI_API_KEY'),
+        'model' => env('GEMINI_MODEL', 'gemini-3.8-flash'),
+    ],
+
+    'whatsapp' => [
+        'access_token' => env('WHATSAPP_ACCESS_TOKEN'),
+        'phone_number_id' => env('WHATSAPP_PHONE_NUMBER_ID'),
+        'api_version' => env('WHATSAPP_GRAPH_API_VERSION', 'v27.0'),
+        'otp_template' => env('WHATSAPP_OTP_TEMPLATE'),
+        'otp_template_language' => env('WHATSAPP_OTP_TEMPLATE_LANGUAGE', 'id'),
+    ],
+
+    'midtrans' => [
+        'server_key' => env('MIDTRANS_SERVER_KEY'),
+        'client_key' => env('MIDTRANS_CLIENT_KEY'),
+        'merchant_id' => env('MIDTRANS_MERCHANT_ID'),
+        'signature_key' => env('MIDTRANS_SIGNATURE_KEY'),
+        'is_production' => (bool) env('MIDTRANS_IS_PRODUCTION', false),
+
+        /*
+        | Kode metode pembayaran Midtrans yang boleh tampil pada halaman Snap,
+        | dipisahkan koma (contoh: "other_qris,gopay"). Biarkan kosong agar
+        | Snap mengikuti metode yang benar-benar aktif pada akun merchant.
+        | PANEMU memprioritaskan QRIS.
+        */
+        /*
+        | Acquirer Core API QRIS (POST /v2/charge, payment_type "qris").
+        | Default "gopay" sesuai dokumentasi Midtrans. Kosongkan bila acquirer
+        | tersebut tidak tersedia pada akun Sandbox Anda.
+        */
+        'qris_acquirer' => env('MIDTRANS_QRIS_ACQUIRER', 'gopay'),
+
+        'enabled_payments' => array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('MIDTRANS_ENABLED_PAYMENTS', '')),
+        ))),
+    ],
 ];
